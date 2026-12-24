@@ -120,7 +120,7 @@ const createScene = (onPods) => {
         const r = unit * pod.size * (pod.busy > 0 ? 1 + 0.05 * Math.sin(pulse * 14) : 1);
         ctx.beginPath();
         ctx.roundRect(x - r, y - r, r * 2, r * 2, r * 0.35);
-        ctx.fillStyle = pod.flash > 0 ? '#ffc14d' : 'rgba(255,255,255,0.94)';
+        ctx.fillStyle = pod.flash > 0 ? '#f0a83a' : 'rgba(255,255,255,0.86)';
         ctx.fill();
       });
 
@@ -140,7 +140,7 @@ const createScene = (onPods) => {
           ctx.strokeStyle = white;
           ctx.stroke();
         } else {
-          ctx.fillStyle = '#ffc14d';
+          ctx.fillStyle = '#f0a83a';
           ctx.fill();
         }
       });

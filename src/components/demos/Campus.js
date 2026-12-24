@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import Scene from './Scene';
 
-const GOLD = '#ffb02e';
+const GOLD = '#f0a83a';
 const AZURE = '#3cc4ff';
 const RINGS = [0.68, 0.78, 0.88, 0.98];
 
@@ -90,7 +90,7 @@ const createScene = () => {
         dot({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }, 3.5 * scale, '#fff');
       });
       gateways.forEach((g) => dot(spot(g.angle, 0.44), (9 + 5 * g.glow) * scale, '#f1f5fb'));
-      dot({ x: w / 2, y: h / 2 }, (62 + 9 * core) * scale, '#1f4bff');
+      dot({ x: w / 2, y: h / 2 }, (62 + 9 * core) * scale, '#2545c9');
       ctx.fillStyle = '#fff';
       ctx.textAlign = 'center';
       ctx.font = `650 ${Math.round(16 * Math.max(0.72, scale))}px "Archivo Variable", sans-serif`;

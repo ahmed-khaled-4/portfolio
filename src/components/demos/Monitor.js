@@ -43,7 +43,7 @@ const createScene = (onAlert) => {
       }
     },
     paint(ctx, w, h) {
-      const ink = '#070b14';
+      const ink = '#fff';
       const y = (v) => h - 8 - v * (h - 24);
       const x = (i) => ((i - shift) / (POINTS - 2)) * (w - 24);
       const trace = () => {
@@ -68,7 +68,7 @@ const createScene = (onAlert) => {
       ctx.lineTo(x(POINTS - 1), h);
       ctx.lineTo(0, h);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(7,11,20,0.14)';
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
       ctx.fill();
       trace();
       ctx.lineWidth = 5;
@@ -76,7 +76,7 @@ const createScene = (onAlert) => {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(x(POINTS - 1), y(values[POINTS - 1]), 9, 0, Math.PI * 2);
-      ctx.fillStyle = alerting ? '#fff' : ink;
+      ctx.fillStyle = alerting ? '#f0a83a' : ink;
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.stroke();
@@ -92,7 +92,7 @@ const Monitor = ({ running }) => {
     <div className="demo">
       <Scene scene={scene} running={running} label="Simulated response time, with a limit that triggers an alert when load spikes" />
       <div className="demo-bar">
-        <button type="button" className="btn btn-ink" onClick={scene.spike}>
+        <button type="button" className="btn btn-white" onClick={scene.spike}>
           Spike the load
         </button>
         <p>

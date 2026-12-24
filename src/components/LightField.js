@@ -34,11 +34,11 @@ void main() {
   float lean = uPointer.x * 0.28;
   float t = uTime * 0.35;
 
-  vec3 color = mix(vec3(0.07, 0.25, 0.98), vec3(0.03, 0.10, 0.62), smoothstep(0.0, 1.0, uv.y));
+  vec3 color = mix(vec3(0.04, 0.14, 0.56), vec3(0.02, 0.06, 0.34), smoothstep(0.0, 1.0, uv.y));
   float fog = haze(p * 2.2 + vec2(t * 0.35, -t * 0.2));
 
   vec2 g = (p - vec2(uPointer.x * 0.12, 0.12)) * vec2(0.75, 1.25);
-  color = mix(color, vec3(0.13, 0.66, 1.0), exp(-dot(g, g) * 3.4) * (0.65 + 0.5 * fog));
+  color = mix(color, vec3(0.08, 0.36, 0.74), exp(-dot(g, g) * 3.4) * (0.65 + 0.5 * fog));
 
   float w = 0.45 * aspect;
   float cool = beam(p, vec2(-w, 1.12), 0.50 + 0.13 * sin(t) + lean, 0.085)
@@ -47,8 +47,8 @@ void main() {
              + beam(p, vec2(w * 1.05, 1.12), -0.56 + 0.12 * sin(t * 1.1 + 2.4) + lean, 0.09);
   float warm = beam(p, vec2(w * 0.8, 1.14), -0.42 + 0.20 * sin(t * 0.7) + lean, 0.05);
   float lit = 0.55 + 0.9 * fog;
-  color += vec3(0.16, 0.34, 0.55) * cool * lit;
-  color += vec3(0.62, 0.30, 0.02) * warm * lit;
+  color += vec3(0.10, 0.21, 0.34) * cool * lit;
+  color += vec3(0.42, 0.22, 0.04) * warm * lit;
 
   // White text sits on this, so luminance has a ceiling: 3:1 behind the big
   // headings, 4.5:1 near the top and bottom edges where small text goes. Only red

@@ -1,18 +1,23 @@
-/* From the graduation photo: stage blue, lamp gold, gown black. Each project slide has its own colour. */
+/* From the graduation photo: stage blue, lamp gold, gown black. Backgrounds stay deep; brightness is kept for accents. */
 :root {
   --ink: #070b14;
   --ink-2: #46536a;
   --night: #070b14;
   --night-2: #101a2e;
-  --snow: #f1f5fb;
+  --snow: #e1e6ee;
   --mist: #a9b8cd;
-  --blue: #1f4bff;
-  --blue-deep: #0a1f9e;
+  --blue: #2545c9;
+  --blue-deep: #071560;
   --azure: #3cc4ff;
-  --gold: #ffb02e;
-  --gold-2: #ffc766;
-  --pitch: #22c981;
-  --ember: #ff6a3d;
+  --gold: #f0a83a;
+  --gold-2: #f7c065;
+
+  /* Project slides, all dark enough for white text */
+  --plum: #43295e;
+  --pitch: #0f6446;
+  --cobalt: #1e379f;
+  --ember: #96371b;
+  --lagoon: #0f587c;
 
   --font: 'Archivo Variable', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;

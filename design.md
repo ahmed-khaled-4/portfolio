@@ -2,7 +2,7 @@
 
 The graduation photo sets everything: stage blue, lamp gold, gown black. Order: hero, Experience, Projects, Skills, Contact.
 
-- Colour (`src/tokens.css`): the hero and contact sections are lit stage blue, reading sections are near-white, projects sit on night. Each project slide owns one full colour.
+- Colour (`src/tokens.css`): the hero and contact sections are a deep stage blue, reading sections are a soft grey-white, projects sit on night. Each project slide owns one deep colour with white text. Bright colour is for accents only.
 - Type: Archivo only, self-hosted. Its width axis is part of the design: the letters of the name widen near the pointer.
 - Photo: a cutout (`public/ahmed-1320.webp`, `ahmed-660.webp`) standing in front of the name.
 - Motion (`src/scroll.js`): GSAP and ScrollTrigger, with Lenis smoothing the wheel. Each project slide runs a small simulation of what the project does, only while it is on screen. Everything stops under `prefers-reduced-motion`.
