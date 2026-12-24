@@ -39,7 +39,7 @@ const SyncRace = ({ running }) => {
     <div className="race" role="group" aria-label="Fixture sync: 35 seconds before, 1 to 2 seconds after">
       {lane('Fixture sync, after my fix', AFTER, '1–2s')}
       {lane('Before', BEFORE, '35s')}
-      <button type="button" className="btn btn-white" onClick={() => { elapsed.current = 0; }}>
+      <button type="button" className="btn btn-slide" onClick={() => { elapsed.current = 0; }}>
         Race them again
       </button>
     </div>

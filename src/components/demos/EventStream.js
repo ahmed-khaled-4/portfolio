@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { CREAM, ORANGE } from './colors';
 import Scene from './Scene';
 
 const LANES = 3;
@@ -89,9 +90,8 @@ const createScene = (onPods) => {
         x: w - unit * (i < 4 ? 3.5 : 1.05),
         y: top + ((h - top) * ((i % 4) + 0.5)) / 4,
       });
-      const white = '#fff';
       ctx.font = '600 16px "Archivo Variable", sans-serif';
-      ctx.fillStyle = white;
+      ctx.fillStyle = CREAM;
       ctx.fillText('Kafka', 0, 16);
       ctx.textAlign = 'right';
       ctx.fillText('Kubernetes', w, 16);
@@ -99,7 +99,7 @@ const createScene = (onPods) => {
 
       ctx.lineWidth = lane;
       ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.strokeStyle = `${CREAM}24`;
       for (let i = 0; i < LANES; i += 1) {
         ctx.beginPath();
         ctx.moveTo(lane / 2, laneY(i));
@@ -108,7 +108,7 @@ const createScene = (onPods) => {
       }
 
       ctx.lineWidth = 2;
-      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.strokeStyle = `${CREAM}70`;
       for (let i = pods.length; i < MAX_PODS; i += 1) {
         const { x, y } = podAt(i);
         ctx.beginPath();
@@ -120,7 +120,7 @@ const createScene = (onPods) => {
         const r = unit * pod.size * (pod.busy > 0 ? 1 + 0.05 * Math.sin(pulse * 14) : 1);
         ctx.beginPath();
         ctx.roundRect(x - r, y - r, r * 2, r * 2, r * 0.35);
-        ctx.fillStyle = pod.flash > 0 ? '#f0a83a' : 'rgba(255,255,255,0.86)';
+        ctx.fillStyle = pod.flash > 0 ? ORANGE : CREAM;
         ctx.fill();
       });
 
@@ -137,10 +137,10 @@ const createScene = (onPods) => {
         ctx.arc(x, y, dot, 0, Math.PI * 2);
         if (e.repeat) {
           ctx.lineWidth = 3;
-          ctx.strokeStyle = white;
+          ctx.strokeStyle = CREAM;
           ctx.stroke();
         } else {
-          ctx.fillStyle = '#f0a83a';
+          ctx.fillStyle = ORANGE;
           ctx.fill();
         }
       });
@@ -160,7 +160,7 @@ const EventStream = ({ running }) => {
         label="Events queue in Kafka and are picked up by workers, which are added as the queue grows. Repeated events are ignored."
       />
       <div className="demo-bar">
-        <button type="button" className="btn btn-white" onClick={scene.burst}>
+        <button type="button" className="btn btn-slide" onClick={scene.burst}>
           Send a burst
         </button>
         <p>

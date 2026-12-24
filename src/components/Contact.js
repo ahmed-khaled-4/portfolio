@@ -1,5 +1,4 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import LightField from './LightField';
 import { profile } from '../data';
 import { gsap, MOTION_OK } from '../scroll';
 
@@ -16,7 +15,7 @@ const Contact = () => {
     return () => clearInterval(timer);
   }, []);
 
-  // The stage screen opens up to fill the page.
+  // The black panel opens up to fill the page.
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(root);
     mm.add(MOTION_OK, () => {
@@ -52,7 +51,6 @@ const Contact = () => {
   return (
     <footer id="contact" className="contact" ref={root} tabIndex={-1}>
       <div className="contact-screen">
-        <LightField />
         <div className="contact-body">
           <h2>
             <b>
@@ -67,7 +65,7 @@ const Contact = () => {
               {profile.email}
             </a>
             <div className="actions">
-              <button type="button" className="btn btn-gold" onClick={copy}>
+              <button type="button" className="btn btn-orange" onClick={copy}>
                 Copy email
               </button>
               <span role="status">{status}</span>

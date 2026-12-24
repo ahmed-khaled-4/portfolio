@@ -1,7 +1,6 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { HiDownload, HiMail } from 'react-icons/hi';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
-import LightField from './LightField';
 import { profile } from '../data';
 import { gsap, MOTION_OK } from '../scroll';
 
@@ -94,8 +93,6 @@ const Hero = () => {
 
   return (
     <section id="home" className="hero" ref={root}>
-      <LightField isHidden={isCovered} />
-
       <h1 aria-label={profile.name}>
         <Word className="word-first">Ahmed</Word>
         <Word className="word-last">Khaled</Word>
@@ -118,11 +115,11 @@ const Hero = () => {
           the database to the interface.
         </p>
         <div className="actions">
-          <a href={`mailto:${profile.email}`} className="btn btn-gold">
+          <a href={`mailto:${profile.email}`} className="btn btn-ink">
             <HiMail size={19} aria-hidden="true" />
             Email me
           </a>
-          <a href={profile.cv} download className="btn btn-glass">
+          <a href={profile.cv} download className="btn btn-line">
             <HiDownload size={19} aria-hidden="true" />
             Download CV
           </a>

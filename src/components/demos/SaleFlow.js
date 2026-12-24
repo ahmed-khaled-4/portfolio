@@ -66,7 +66,7 @@ const SaleFlow = ({ running }) => {
     <div className="flow">
       <div className="flow-row" role="group" aria-label="Make a sale in">
         {stores.map((name, i) => (
-          <button key={name} type="button" className="btn btn-white" onClick={() => sell(i)}>
+          <button key={name} type="button" className="btn btn-slide" onClick={() => sell(i)}>
             {name}
           </button>
         ))}

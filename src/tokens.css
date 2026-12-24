@@ -1,23 +1,15 @@
-/* From the graduation photo: stage blue, lamp gold, gown black. Backgrounds stay deep; brightness is kept for accents. */
+/* Three colours: cream, black and orange. The rest are tints of them for quiet text and lines. */
 :root {
-  --ink: #070b14;
-  --ink-2: #46536a;
-  --night: #070b14;
-  --night-2: #101a2e;
-  --snow: #e1e6ee;
-  --mist: #a9b8cd;
-  --blue: #2545c9;
-  --blue-deep: #071560;
-  --azure: #3cc4ff;
-  --gold: #f0a83a;
-  --gold-2: #f7c065;
+  --cream: #f3eee3;
+  --ink: #111111;
+  --orange: #d9541e;
 
-  /* Project slides, all dark enough for white text */
-  --plum: #43295e;
-  --pitch: #0f6446;
-  --cobalt: #1e379f;
-  --ember: #96371b;
-  --lagoon: #0f587c;
+  --orange-2: #e56a36;
+  --coal: #24211d;
+  --cream-2: #ede6d7;
+  --line: #d3cab8;
+  --ink-2: #5c564b;
+  --mist: #b5ad9d;
 
   --font: 'Archivo Variable', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;

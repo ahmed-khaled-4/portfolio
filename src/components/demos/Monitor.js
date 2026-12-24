@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { CREAM, INK } from './colors';
 import Scene from './Scene';
 
 const POINTS = 90;
@@ -43,7 +44,6 @@ const createScene = (onAlert) => {
       }
     },
     paint(ctx, w, h) {
-      const ink = '#fff';
       const y = (v) => h - 8 - v * (h - 24);
       const x = (i) => ((i - shift) / (POINTS - 2)) * (w - 24);
       const trace = () => {
@@ -54,21 +54,21 @@ const createScene = (onAlert) => {
       ctx.setLineDash([3, 9]);
       ctx.lineWidth = 3;
       ctx.lineCap = 'round';
-      ctx.strokeStyle = ink;
+      ctx.strokeStyle = INK;
       ctx.beginPath();
       ctx.moveTo(2, y(LIMIT));
       ctx.lineTo(w, y(LIMIT));
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.font = '600 16px "Archivo Variable", sans-serif';
-      ctx.fillStyle = ink;
+      ctx.fillStyle = INK;
       ctx.fillText('Alert limit', 0, y(LIMIT) - 12);
 
       trace();
       ctx.lineTo(x(POINTS - 1), h);
       ctx.lineTo(0, h);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.fillStyle = `${INK}24`;
       ctx.fill();
       trace();
       ctx.lineWidth = 5;
@@ -76,7 +76,7 @@ const createScene = (onAlert) => {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(x(POINTS - 1), y(values[POINTS - 1]), 9, 0, Math.PI * 2);
-      ctx.fillStyle = alerting ? '#f0a83a' : ink;
+      ctx.fillStyle = alerting ? CREAM : INK;
       ctx.fill();
       ctx.lineWidth = 5;
       ctx.stroke();
@@ -92,7 +92,7 @@ const Monitor = ({ running }) => {
     <div className="demo">
       <Scene scene={scene} running={running} label="Simulated response time, with a limit that triggers an alert when load spikes" />
       <div className="demo-bar">
-        <button type="button" className="btn btn-white" onClick={scene.spike}>
+        <button type="button" className="btn btn-slide" onClick={scene.spike}>
           Spike the load
         </button>
         <p>

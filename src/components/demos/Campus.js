@@ -1,8 +1,7 @@
 import React, { useMemo } from 'react';
+import { CREAM, INK, ORANGE } from './colors';
 import Scene from './Scene';
 
-const GOLD = '#f0a83a';
-const AZURE = '#3cc4ff';
 const RINGS = [0.68, 0.78, 0.88, 0.98];
 
 const createScene = () => {
@@ -10,7 +9,7 @@ const createScene = () => {
     const coap = i >= 100;
     const k = i % 100;
     const spread = ((Math.floor(k / 4) + 0.5 + (k % 4) * 0.25) / 25.75) * Math.PI * 0.94 + Math.PI * 0.03;
-    return { angle: (coap ? -Math.PI / 2 : Math.PI / 2) + spread, ring: RINGS[k % 4], color: coap ? AZURE : GOLD, glow: 0 };
+    return { angle: (coap ? -Math.PI / 2 : Math.PI / 2) + spread, ring: RINGS[k % 4], color: coap ? CREAM : ORANGE, glow: 0 };
   });
   const gateways = Array.from({ length: 10 }, (_, i) => ({ angle: ((i + 0.5) / 10) * Math.PI * 2 - Math.PI / 2, glow: 0 }));
   let pulses = [];
@@ -68,7 +67,7 @@ const createScene = () => {
       };
       const scale = Math.max(0.55, Math.min(1, size.r / 260));
 
-      ctx.strokeStyle = 'rgba(169,184,205,0.22)';
+      ctx.strokeStyle = `${CREAM}38`;
       ctx.lineWidth = 1.5;
       gateways.forEach((g) => {
         const from = spot(g.angle, 0.44);
@@ -81,17 +80,20 @@ const createScene = () => {
         const wave = 0.012 * Math.sin(clock * 1.4 + n.angle * 5 + n.ring * 9);
         const at = spot(n.angle, n.ring + wave);
         if (n.glow > 0) dot(at, (6 + 10 * n.glow) * scale, n.color, 0.28 * n.glow);
-        dot(at, (4 + 3.5 * n.glow) * scale, n.color, 0.5 + 0.5 * n.glow);
+        dot(at, (4 + 3.5 * n.glow) * scale, n.color, 0.7 + 0.3 * n.glow);
       });
       pulses.forEach((p) => {
         const a = p.t < 1 ? spot(p.node.angle, p.node.ring) : spot(p.gateway.angle, 0.44);
         const b = p.t < 1 ? spot(p.gateway.angle, 0.44) : { x: w / 2, y: h / 2 };
         const k = p.t % 1;
-        dot({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }, 3.5 * scale, '#fff');
+        dot({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }, 3.5 * scale, CREAM);
       });
-      gateways.forEach((g) => dot(spot(g.angle, 0.44), (9 + 5 * g.glow) * scale, '#f1f5fb'));
-      dot({ x: w / 2, y: h / 2 }, (62 + 9 * core) * scale, '#2545c9');
-      ctx.fillStyle = '#fff';
+      gateways.forEach((g) => {
+        dot(spot(g.angle, 0.44), (11 + 4 * g.glow) * scale, CREAM);
+        dot(spot(g.angle, 0.44), 6.5 * scale, g.glow > 0.2 ? ORANGE : INK);
+      });
+      dot({ x: w / 2, y: h / 2 }, (62 + 9 * core) * scale, ORANGE);
+      ctx.fillStyle = INK;
       ctx.textAlign = 'center';
       ctx.font = `650 ${Math.round(16 * Math.max(0.72, scale))}px "Archivo Variable", sans-serif`;
       ctx.fillText('Dashboards', w / 2, h / 2 + 5);
@@ -111,9 +113,9 @@ const Campus = ({ running }) => {
       />
       <div className="demo-bar">
         <p>
-          <span className="key key-gold">100 MQTT nodes</span>
-          <span className="key key-azure">100 CoAP nodes</span>
-          <span className="key key-white">10 gateways</span>
+          <span className="key key-hi">100 MQTT nodes</span>
+          <span className="key">100 CoAP nodes</span>
+          <span className="key key-ring">10 gateways</span>
         </p>
       </div>
     </div>
