@@ -1,31 +1,9 @@
-# Design — Ahmed Khaled Portfolio
+# Design
 
-Locked design system for recruitment-focused portfolio. Every section shares this system.
+The graduation photo sets everything. The page background is the photo's own night sky, so the portrait has no frame.
 
-## Genre
-modern-minimal
-
-## Macrostructure family
-- Landing (single page): Split Studio hero, timeline experience, bento projects, compact skill matrix, statement contact
-
-## Theme
-- `--color-paper`   oklch(11% 0.018 48)
-- `--color-paper-2` oklch(15% 0.022 46)
-- `--color-ink`     oklch(97% 0.012 88)
-- `--color-ink-2`   oklch(74% 0.025 75)
-- `--color-rule`    oklch(27% 0.025 48)
-- `--color-accent`  oklch(73% 0.11 58)
-- `--color-focus`   oklch(76% 0.12 58)
-
-## Typography
-- Display: Fraunces, weight 500
-- Body: Plus Jakarta Sans, weight 400–600
-- Mono: JetBrains Mono, weight 400–500
-
-## Motion
-- Reveal: fade + 12px slide, stagger 80ms
-- Reduced motion: opacity-only, ≤150ms
-
-## CTA voice
-- Primary: filled accent, rounded-lg, sentence case
-- Secondary: hairline border, transparent fill
+- Colour (`src/tokens.css`): night `#04060a`, tassel gold `#f0a640` for actions and selection, stage-screen azure `#27b3f5` for "arrived" states and the contact section.
+- Type: Archivo only, self-hosted. Wider and heavier for headings, normal width for text.
+- Motion: the stage lights come up once on load and lean towards the pointer. Elsewhere, motion only answers an action or shows live nodes. All of it is off under `prefers-reduced-motion`.
+- Content: everything is visible without opening anything, and lives in `src/data.js`.
+- Claims: a skill is only selectable if a job or project in `src/data.js` backs it. A test checks this.
