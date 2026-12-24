@@ -6,7 +6,7 @@ import { places, skillGroups, usedIn } from './data';
 test('shows the graduation photo and the ways to get in touch', () => {
   render(<App />);
   expect(screen.getByAltText(/graduation cap and gown/i)).toHaveAttribute('src', '/ahmed-1320.webp');
-  expect(screen.getAllByRole('link', { name: 'Download CV' })[0]).toHaveAttribute('href', '/Ahmed_Khaled_CV.pdf');
+  expect(screen.getAllByRole('link', { name: 'Download CV' })[0]).toHaveAttribute('href', '/Ahmed_Khaled_CV.pdf?v=2026-12');
   expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
 });
 

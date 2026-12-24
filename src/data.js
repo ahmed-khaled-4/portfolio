@@ -5,7 +5,8 @@ export const profile = {
   phoneHref: 'tel:+201501711718',
   linkedin: 'https://www.linkedin.com/in/ahmed-khaled-4b8485250',
   github: 'https://github.com/ahmed-khaled-4',
-  cv: '/Ahmed_Khaled_CV.pdf',
+  // Change the version when the PDF changes, or browsers may keep showing their saved copy.
+  cv: '/Ahmed_Khaled_CV.pdf?v=2026-12',
 };
 
 // `skills` holds every skill the entry is evidence for. The Skills section
