@@ -73,7 +73,7 @@ const Skills = () => {
             <path key={`${skill}-${i}`} d={d} pathLength="1" style={{ animationDelay: `${i * 0.05}s` }} />
           ))}
         </svg>
-        <div className="board-skills" onPointerEnter={() => setTouring(false)} onFocus={() => setTouring(false)}>
+        <div className="board-skills" onFocus={() => setTouring(false)}>
           {skillGroups.map((group) => (
             <div key={group.label} role="group" aria-label={group.label}>
               <h3>{group.label}</h3>
