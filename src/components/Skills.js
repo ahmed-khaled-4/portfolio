@@ -28,7 +28,7 @@ const Skills = () => {
                 </div>
               </div>
             ))}
-            <p className="meta">Also {alsoUsed.join(' and ')}.</p>
+            <p className="meta">Also {alsoUsed}.</p>
           </div>
           <div className="receipt" aria-live="polite">
             <p className="receipt-skill">{skill}</p>

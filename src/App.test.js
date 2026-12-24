@@ -20,7 +20,7 @@ test('picking a skill shows where it was used', () => {
   const { container } = render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'RabbitMQ' }));
   const receipt = within(container.querySelector('.receipt'));
-  expect(receipt.getByText('Multi-tenant POS platform')).toBeInTheDocument();
+  expect(receipt.getByText('Cashier')).toBeInTheDocument();
   expect(receipt.queryByText('Waed Company')).not.toBeInTheDocument();
 });
 
@@ -28,8 +28,8 @@ test('a traced sale lands only in its own store', () => {
   jest.useFakeTimers();
   const { container } = render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Store B' }));
-  for (let i = 0; i < 4; i += 1) act(() => jest.advanceTimersByTime(1600));
+  for (let i = 0; i < 5; i += 1) act(() => jest.advanceTimersByTime(1500));
   const lit = [...container.querySelectorAll('.trace-tenants .is-lit')].map((n) => n.textContent);
-  expect(lit).toEqual(['Store B data']);
+  expect(lit).toEqual(['Store B stock']);
   jest.useRealTimers();
 });

@@ -3,23 +3,15 @@ import React, { useEffect, useState } from 'react';
 const stores = ['Store A', 'Store B', 'Store C'];
 
 const stages = [
-  { name: 'Traefik', note: 'A sale leaves the till. Traefik routes it into the platform.' },
-  {
-    name: 'API gateway',
-    note: 'One entry point for every service. Role-based access decides what this user may do.',
-  },
-  {
-    name: '.NET + Spring Boot',
-    note: 'Containerized microservices in two runtimes process the sale.',
-  },
-  {
-    name: 'RabbitMQ',
-    note: 'The services talk through events on a queue, so they stay independent of each other.',
-  },
+  { name: 'Traefik gateway', note: 'A sale leaves the till and enters through one gateway.' },
+  { name: 'Access check', note: 'Role-based access decides what this user may do, and for which store.' },
+  { name: '.NET + Spring Boot', note: 'Ten containerized services share the work. The sale is processed here.' },
+  { name: 'RabbitMQ', note: 'The sale is announced as an event on a queue.' },
+  { name: 'Inventory Service', note: 'The service I owned. It hears the event and updates the stock.' },
 ];
 
 const LAST = stages.length;
-const STEP_MS = 1600;
+const STEP_MS = 1500;
 
 const prefersReducedMotion = () =>
   Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -46,7 +38,7 @@ const SaleTrace = () => {
 
   let note = 'Pick a store to send a sale through the system.';
   if (step === LAST) {
-    note = `Saved to PostgreSQL, where only ${stores[store]} can see it. The other tenants stay dark.`;
+    note = `${stores[store]}’s stock is up to date in PostgreSQL. The other stores never see it.`;
   } else if (store !== null) {
     note = stages[step].note;
   }
@@ -71,7 +63,7 @@ const SaleTrace = () => {
         <ul className="trace-tenants" aria-label="PostgreSQL tenants">
           {stores.map((name, i) => (
             <li key={name} className={step === LAST && store === i ? 'is-lit' : ''}>
-              {name} data
+              {name} stock
             </li>
           ))}
         </ul>

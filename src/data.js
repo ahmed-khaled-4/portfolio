@@ -13,47 +13,93 @@ export const profile = {
 // `skillGroups` below.
 export const jobs = [
   {
+    company: 'Batta Studios',
+    role: 'Full-stack developer, freelance',
+    period: 'Aug 2026 to now',
+    url: 'https://battastudios.com/',
+    points: [
+      'One half of a two-person team building branded websites and browser games that cafes and consumer brands run as loyalty campaigns.',
+      'Contributed to two paid client deals closed in the first weeks.',
+      'Built and run the game backend: accounts, player sessions, saved progress, leaderboards, analytics, and a rewards engine that issues redeemable discount codes.',
+      'Designed, built and launched the company website as its only developer, including hosting, domain and CI/CD.',
+    ],
+    skills: ['Next.js', 'React', 'Tailwind CSS'],
+  },
+  {
     company: 'Konecta Egypt',
     role: 'Full-stack developer intern',
     period: 'May to Aug 2025',
     award: 'Best Intern Across All Tracks',
     points: [
-      'Picked company-wide, across every intern track, for technical contribution and leadership.',
-      'Built and maintained production apps with React, Next.js, Node.js, Spring Boot and .NET, deployed through Docker and CI/CD.',
-      'Designed and optimized PostgreSQL schemas and queries.',
-      'Worked in Agile sprints with 8+ developers: code review, production debugging, features on deadline.',
+      'Picked company-wide, out of every intern track, for technical contribution and leadership.',
+      'Built Cashier, the internship’s capstone platform, with five other engineers.',
+      'Owned its Inventory Service, the PostgreSQL schemas behind it, and the Next.js admin and POS screens.',
+      'Owned quality too: unit, integration, API and end-to-end tests covering every service endpoint.',
     ],
-    skills: ['React', 'Next.js', 'Node.js', 'Spring Boot', '.NET', 'PostgreSQL', 'Docker', 'CI/CD'],
+    // Backed by the Cashier project below, so it isn't counted twice.
+    skills: [],
   },
   {
     company: 'Waed Company',
-    role: 'Backend developer',
+    role: 'Backend developer, web and mobile',
     period: 'May 2024 to Apr 2025',
     points: [
-      'Developed REST APIs with Node.js and Express in a MERN architecture.',
-      'Implemented authentication, authorization, validation and centralized error handling.',
-      'Designed MongoDB and PostgreSQL schemas, and added the structured logging used to trace production issues.',
+      'Shipped three production projects for three clients: two web apps and one mobile app. I owned the backend on all three.',
+      'Built the REST APIs in Node.js and Express, and modelled and optimized the MongoDB and PostgreSQL databases behind them.',
+      'Delivered the Flutter app for iOS and Android, from state management to release builds.',
     ],
-    skills: ['Node.js', 'Express', 'REST APIs', 'MongoDB', 'PostgreSQL'],
+    skills: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'Flutter', 'Dart'],
   },
 ];
 
 export const education = {
   school: 'Zewail City of Science and Technology',
-  degree: 'B.Sc. Computer Science, Software Development',
-  period: '2022 to 2026',
+  degree: 'B.Sc. Computer Science, with a software development focus',
+  period: 'Graduated June 2026',
 };
 
 export const projects = {
-  pos: {
-    title: 'Multi-tenant POS platform',
-    period: 'Jul to Aug 2025',
+  cashier: {
+    title: 'Cashier',
+    kind: 'Built at Konecta',
+    period: 'May to Aug 2025, team of six',
     summary:
-      'Many stores share one retail system without ever sharing data. I built it as event-driven microservices in two runtimes, behind a single gateway.',
-    skills: ['.NET', 'Spring Boot', 'RabbitMQ', 'PostgreSQL', 'Docker', 'Traefik'],
+      'Many stores share one point-of-sale platform without ever sharing data. It runs as ten services, and I owned the one that keeps stock right in real time.',
+    skills: [
+      '.NET', 'Spring Boot', 'Next.js', 'React', 'RabbitMQ', 'PostgreSQL', 'Docker', 'Traefik',
+      'JUnit 5', 'Jest', 'Postman',
+    ],
+    code: 'https://github.com/youssefahmed3/cashier',
+  },
+  predicore: {
+    title: 'Predicore',
+    kind: 'Solo project',
+    period: 'Since June 2026, solo',
+    summary:
+      'A live World Cup 2026 predictions platform with real-time scoring, wildcards and private leagues. People have made 710 predictions across 7 leagues, and I’ve deployed it more than 60 times.',
+    skills: ['Next.js', 'React', 'Prisma', 'Supabase', 'PostgreSQL', 'Redis', 'k6'],
+    live: 'https://qwc-26.vercel.app/',
+  },
+  workhub: {
+    title: 'WorkHub',
+    kind: 'Team project',
+    period: 'Apr to May 2026, team of three',
+    summary:
+      'A multi-tenant SaaS backend on AWS. I wrote the Terraform that provisions its network, autoscaling Kubernetes cluster, database and Kafka, and built event processing that stays correct when messages repeat or fail.',
+    skills: ['AWS', 'Terraform', 'Kubernetes', 'Kafka', 'Spring Boot', 'PostgreSQL', 'JUnit 5', 'Testcontainers'],
+    code: 'https://github.com/Rehab-M-Esmail/WorkHub',
+  },
+  qassem: {
+    title: 'Qassem',
+    kind: 'Graduation project',
+    period: 'Sep 2025 to June 2026, team of three',
+    summary:
+      'My graduation project: the production backend for an Unreal Engine 5 game. It handles sign-in, saved progress and leaderboards, with monitoring and alerts throughout, and was load-tested against its performance targets.',
+    skills: ['Node.js', 'Express', 'MongoDB', 'Prometheus', 'Grafana', 'Artillery', 'GitHub Actions'],
   },
   iot: {
     title: 'IoT campus network',
+    kind: 'Project',
     period: 'May 2026',
     summary:
       'A campus of 200 nodes speaking two protocols, bridged by 10 Node-RED floor gateways into ThingsBoard dashboards. Traffic is secured with TLS and DTLS, and all of it runs in Docker.',
@@ -62,29 +108,21 @@ export const projects = {
   },
   ai: {
     title: 'AI comment generator',
+    kind: 'Project',
     period: 'Dec 2025 to Jan 2026',
     summary:
       'One LLM agent documents your code and a second one checks its work, with security filtering and hallucination detection built in. It covers 20+ programming languages.',
     skills: ['Python', 'FastAPI', 'Ollama', 'CrewAI'],
     code: 'https://github.com/ahmed-khaled-4/ai-comment-generator',
   },
-  sehhi: {
-    title: 'Sehhi',
-    period: 'Jan to Feb 2026',
-    summary:
-      'A cross-platform health app with offline caching, Firebase sign-in, persistent sessions and push notifications, built on a clean service and repository split.',
-    skills: ['Flutter', 'Dart', 'Firebase'],
-  },
-  qassem: {
-    title: 'Qassem',
-    period: 'Since Sep 2025, in progress',
-    summary:
-      'A physics-driven single-player adventure game, and my graduation project. AI-based characters, event-driven mechanics, and gameplay systems tuned for performance.',
-    skills: ['Unreal Engine 5', 'C++', 'Blueprint'],
-  },
 };
 
-export const openSource = [
+export const smallerProjects = [
+  {
+    title: 'Sehhi',
+    summary: 'Health app with offline caching and push notifications',
+    skills: ['Flutter', 'Dart', 'Firebase'],
+  },
   {
     title: 'HabitForge',
     summary: 'Habit tracker with JWT auth and progress charts',
@@ -106,14 +144,18 @@ export const openSource = [
 ];
 
 export const skillGroups = [
-  { label: 'Backend', items: ['.NET', 'Spring Boot', 'Node.js', 'Express', 'FastAPI', 'REST APIs', 'RabbitMQ'] },
-  { label: 'Frontend and mobile', items: ['React', 'Next.js', 'Flutter'] },
-  { label: 'Data', items: ['PostgreSQL', 'MongoDB', 'SQLite', 'Firebase'] },
-  { label: 'Infrastructure', items: ['Docker', 'Traefik', 'CI/CD', 'MQTT', 'CoAP'] },
-  { label: 'Languages', items: ['C#', 'Java', 'JavaScript', 'Python', 'Dart', 'C++'] },
+  { label: 'Backend', items: ['.NET', 'Spring Boot', 'Node.js', 'Express', 'FastAPI', 'RabbitMQ', 'Kafka'] },
+  { label: 'Frontend and mobile', items: ['React', 'Next.js', 'Tailwind CSS', 'Flutter'] },
+  { label: 'Data', items: ['PostgreSQL', 'MongoDB', 'Redis', 'Supabase', 'Prisma'] },
+  { label: 'Cloud', items: ['AWS', 'Terraform', 'Kubernetes', 'Docker', 'GitHub Actions', 'Traefik'] },
+  {
+    label: 'Testing and monitoring',
+    items: ['JUnit 5', 'Testcontainers', 'Jest', 'Postman', 'k6', 'Artillery', 'Prometheus', 'Grafana'],
+  },
+  { label: 'Languages', items: ['JavaScript', 'C#', 'Java', 'Python', 'Dart'] },
 ];
 
-export const alsoUsed = ['Linux', 'Git'];
+export const alsoUsed = 'TypeScript, SQL, Redux and React Query';
 
 // A framework is evidence for the language it is written in.
 const impliedLanguages = {
@@ -127,11 +169,16 @@ const evidence = [
   ...jobs.map((j) => ({ name: j.company, kind: j.role, href: '#experience', skills: j.skills })),
   ...Object.entries(projects).map(([id, p]) => ({
     name: p.title,
-    kind: 'Project',
+    kind: p.kind,
     href: `#project-${id}`,
     skills: p.skills,
   })),
-  ...openSource.map((r) => ({ name: r.title, kind: 'Open source', href: r.url, skills: r.skills })),
+  ...smallerProjects.map((p) => ({
+    name: p.title,
+    kind: 'Smaller project',
+    href: '#smaller-projects',
+    skills: p.skills,
+  })),
 ];
 
 export const usedIn = (skill) =>

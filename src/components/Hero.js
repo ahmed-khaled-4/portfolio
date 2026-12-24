@@ -43,8 +43,8 @@ const Hero = () => {
           Khaled
         </h1>
         <p className="hero-role">
-          Full-stack software engineer in Cairo. I build multi-tenant backends in .NET, Spring Boot
-          and Node.js, and the React interfaces on top of them.
+          Full-stack software engineer in Cairo. I’ve built web and mobile apps for five clients,
+          from the database and backend to the React interface.
         </p>
         <p className="hero-status">Open to full-stack roles, remote or hybrid</p>
         <div className="hero-actions">

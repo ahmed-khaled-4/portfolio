@@ -9,7 +9,15 @@ const Experience = () => (
         {jobs.map((job) => (
           <li key={job.company}>
             <div>
-              <h3>{job.company}</h3>
+              <h3>
+                {job.url ? (
+                  <a href={job.url} target="_blank" rel="noopener noreferrer">
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
+              </h3>
               <p>{job.role}</p>
               <p className="meta">{job.period}</p>
             </div>
