@@ -1,9 +1,11 @@
 # Design
 
-The graduation photo sets everything. The page background is the photo's own night sky, so the portrait has no frame.
+The graduation photo sets everything: stage blue, lamp gold, gown black. Order: hero, Experience, Projects, Skills, Contact.
 
-- Colour (`src/tokens.css`): night `#04060a`, tassel gold `#f0a640` for actions and selection, stage-screen azure `#27b3f5` for "arrived" states and the contact section.
-- Type: Archivo only, self-hosted. Wider and heavier for headings, normal width for text.
-- Motion: the stage lights come up once on load and lean towards the pointer. Elsewhere, motion only answers an action or shows live nodes. All of it is off under `prefers-reduced-motion`.
-- Content: everything is visible without opening anything, and lives in `src/data.js`.
+- Colour (`src/tokens.css`): the hero and contact sections are lit stage blue, reading sections are near-white, projects sit on night. Each project slide owns one full colour.
+- Type: Archivo only, self-hosted. Its width axis is part of the design: the letters of the name widen near the pointer.
+- Photo: a cutout (`public/ahmed-1320.webp`, `ahmed-660.webp`) standing in front of the name.
+- Motion (`src/scroll.js`): GSAP and ScrollTrigger, with Lenis smoothing the wheel. Each project slide runs a small simulation of what the project does, only while it is on screen. Everything stops under `prefers-reduced-motion`.
+- Projects: with a large screen, scrolling moves the slides sideways. Otherwise it is a native swipeable strip. Arrows and the arrow keys work in both.
+- Content: everything lives in `src/data.js`. Simulations are labelled when they show numbers that aren't measured.
 - Claims: a skill is only selectable if a job or project in `src/data.js` backs it. A test checks this.

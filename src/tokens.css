@@ -1,19 +1,21 @@
-/* Every colour is taken from the graduation photo: night sky, tassel, stage screen. */
+/* From the graduation photo: stage blue, lamp gold, gown black. Each project slide has its own colour. */
 :root {
-  --night: #04060a;
-  --night-2: #0a101b;
-  --night-3: #121c2c;
-  --line: #22304a;
-  --edge: #55688a;
-  --text: #f1f5fb;
-  --text-2: #a9b8cd;
-  --gold: #f0a640;
-  --gold-2: #ffbf66;
-  --azure: #27b3f5;
-  --beam: #4a7fd0;
+  --ink: #070b14;
+  --ink-2: #46536a;
+  --night: #070b14;
+  --night-2: #101a2e;
+  --snow: #f1f5fb;
+  --mist: #a9b8cd;
+  --blue: #1f4bff;
+  --blue-deep: #0a1f9e;
+  --azure: #3cc4ff;
+  --gold: #ffb02e;
+  --gold-2: #ffc766;
+  --pitch: #22c981;
+  --ember: #ff6a3d;
 
   --font: 'Archivo Variable', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius: 6px;
+  --edge: clamp(1.25rem, 4vw, 4rem);
 }

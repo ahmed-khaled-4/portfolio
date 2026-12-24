@@ -17,8 +17,9 @@ export const jobs = [
     role: 'Full-stack developer, freelance',
     period: 'Aug 2026 to now',
     url: 'https://battastudios.com/',
+    headline: 'Building the games and sites that brands run as loyalty campaigns.',
     points: [
-      'One half of a two-person team building branded websites and browser games that cafes and consumer brands run as loyalty campaigns.',
+      'One half of a two-person team working with cafes and consumer brands.',
       'Contributed to two paid client deals closed in the first weeks.',
       'Built and run the game backend: accounts, player sessions, saved progress, leaderboards, analytics, and a rewards engine that issues redeemable discount codes.',
       'Designed, built and launched the company website as its only developer, including hosting, domain and CI/CD.',
@@ -29,7 +30,7 @@ export const jobs = [
     company: 'Konecta Egypt',
     role: 'Full-stack developer intern',
     period: 'May to Aug 2025',
-    award: 'Best Intern Across All Tracks',
+    headline: 'Best Intern Across All Tracks.',
     points: [
       'Picked company-wide, out of every intern track, for technical contribution and leadership.',
       'Built Cashier, the internship’s capstone platform, with five other engineers.',
@@ -43,8 +44,9 @@ export const jobs = [
     company: 'Waed Company',
     role: 'Backend developer, web and mobile',
     period: 'May 2024 to Apr 2025',
+    headline: 'Three products shipped for three clients.',
     points: [
-      'Shipped three production projects for three clients: two web apps and one mobile app. I owned the backend on all three.',
+      'Two web apps and one mobile app, all in production. I owned the backend on all three.',
       'Built the REST APIs in Node.js and Express, and modelled and optimized the MongoDB and PostgreSQL databases behind them.',
       'Delivered the Flutter app for iOS and Android, from state management to release builds.',
     ],
@@ -61,7 +63,6 @@ export const education = {
 export const projects = {
   cashier: {
     title: 'Cashier',
-    kind: 'Built at Konecta',
     period: 'May to Aug 2025, team of six',
     summary:
       'Many stores share one point-of-sale platform without ever sharing data. It runs as ten services, and I owned the one that keeps stock right in real time.',
@@ -73,7 +74,6 @@ export const projects = {
   },
   predicore: {
     title: 'Predicore',
-    kind: 'Solo project',
     period: 'Since June 2026, solo',
     summary:
       'A live World Cup 2026 predictions platform with real-time scoring, wildcards and private leagues. People have made 710 predictions across 7 leagues, and I’ve deployed it more than 60 times.',
@@ -82,7 +82,6 @@ export const projects = {
   },
   workhub: {
     title: 'WorkHub',
-    kind: 'Team project',
     period: 'Apr to May 2026, team of three',
     summary:
       'A multi-tenant SaaS backend on AWS. I wrote the Terraform that provisions its network, autoscaling Kubernetes cluster, database and Kafka, and built event processing that stays correct when messages repeat or fail.',
@@ -91,7 +90,6 @@ export const projects = {
   },
   qassem: {
     title: 'Qassem',
-    kind: 'Graduation project',
     period: 'Sep 2025 to June 2026, team of three',
     summary:
       'My graduation project: the production backend for an Unreal Engine 5 game. It handles sign-in, saved progress and leaderboards, with monitoring and alerts throughout, and was load-tested against its performance targets.',
@@ -99,7 +97,6 @@ export const projects = {
   },
   iot: {
     title: 'IoT campus network',
-    kind: 'Project',
     period: 'May 2026',
     summary:
       'A campus of 200 nodes speaking two protocols, bridged by 10 Node-RED floor gateways into ThingsBoard dashboards. Traffic is secured with TLS and DTLS, and all of it runs in Docker.',
@@ -108,7 +105,6 @@ export const projects = {
   },
   ai: {
     title: 'AI comment generator',
-    kind: 'Project',
     period: 'Dec 2025 to Jan 2026',
     summary:
       'One LLM agent documents your code and a second one checks its work, with security filtering and hallucination detection built in. It covers 20+ programming languages.',
@@ -165,21 +161,12 @@ const impliedLanguages = {
   'Node.js': 'JavaScript',
 };
 
-const evidence = [
-  ...jobs.map((j) => ({ name: j.company, kind: j.role, href: '#experience', skills: j.skills })),
-  ...Object.entries(projects).map(([id, p]) => ({
-    name: p.title,
-    kind: p.kind,
-    href: `#project-${id}`,
-    skills: p.skills,
-  })),
-  ...smallerProjects.map((p) => ({
-    name: p.title,
-    kind: 'Smaller project',
-    href: '#smaller-projects',
-    skills: p.skills,
-  })),
-];
+// Everywhere a skill can be traced back to, in the order the page shows them.
+export const places = [
+  ...jobs.map((j) => ({ name: j.company, href: '#experience', skills: j.skills })),
+  ...Object.entries(projects).map(([id, p]) => ({ name: p.title, href: `#project-${id}`, skills: p.skills })),
+  ...smallerProjects.map((p) => ({ name: p.title, href: '#project-smaller', skills: p.skills })),
+].filter((place) => place.skills.length > 0);
 
 export const usedIn = (skill) =>
-  evidence.filter((e) => e.skills.some((s) => s === skill || impliedLanguages[s] === skill));
+  places.filter((p) => p.skills.some((s) => s === skill || impliedLanguages[s] === skill));

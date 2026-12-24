@@ -1,35 +1,39 @@
 import React from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import '@testing-library/jest-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
-import { skillGroups, usedIn } from './data';
+import { places, skillGroups, usedIn } from './data';
 
 test('shows the graduation photo and the ways to get in touch', () => {
   render(<App />);
-  expect(screen.getByAltText(/graduation cap and gown/i)).toHaveAttribute('src', '/ahmed-graduation.jpg');
+  expect(screen.getByAltText(/graduation cap and gown/i)).toHaveAttribute('src', '/ahmed-1320.webp');
   expect(screen.getAllByRole('link', { name: 'Download CV' })[0]).toHaveAttribute('href', '/Ahmed_Khaled_CV.pdf');
   expect(screen.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', expect.stringMatching(/^mailto:/));
 });
 
-test('every selectable skill is backed by a job or project', () => {
+test('experience comes before projects', () => {
+  const { container } = render(<App />);
+  const order = [...container.querySelectorAll('section, footer')].map((el) => el.id);
+  expect(order).toEqual(['home', 'experience', 'projects', 'skills', 'contact']);
+});
+
+test('every selectable skill is backed by a job or project that exists on the page', () => {
+  const { container } = render(<App />);
   const unproven = skillGroups.flatMap((g) => g.items).filter((s) => usedIn(s).length === 0);
   expect(unproven).toEqual([]);
+  const broken = places.filter((p) => !container.querySelector(p.href));
+  expect(broken).toEqual([]);
 });
 
-test('picking a skill shows where it was used', () => {
+test('picking a skill lights up only where it was used', () => {
   const { container } = render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'RabbitMQ' }));
-  const receipt = within(container.querySelector('.receipt'));
-  expect(receipt.getByText('Cashier')).toBeInTheDocument();
-  expect(receipt.queryByText('Waed Company')).not.toBeInTheDocument();
+  const lit = [...container.querySelectorAll('.place.is-lit a')].map((el) => el.firstChild.textContent);
+  expect(lit).toEqual(['Cashier']);
 });
 
-test('a traced sale lands only in its own store', () => {
-  jest.useFakeTimers();
+test('the slideshow starts on the first project and has every project in it', () => {
   const { container } = render(<App />);
-  fireEvent.click(screen.getByRole('button', { name: 'Store B' }));
-  for (let i = 0; i < 5; i += 1) act(() => jest.advanceTimersByTime(1500));
-  const lit = [...container.querySelectorAll('.trace-tenants .is-lit')].map((n) => n.textContent);
-  expect(lit).toEqual(['Store B stock']);
-  jest.useRealTimers();
+  expect(container.querySelectorAll('.slide')).toHaveLength(7);
+  expect(screen.getByRole('button', { name: 'Previous project' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Next project' })).toBeEnabled();
 });
